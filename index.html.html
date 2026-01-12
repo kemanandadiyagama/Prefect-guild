@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daham Pasala Prefect Guild | 2026</title>
+    <link rel="icon" href="https://imgur.com/GWibKh2.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #004e92;
+            --primary-dark: #000428;
+            --accent: #00d2ff;
+            --success: #16a085;
+            --glass: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-body: #f8fafc;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 5px; }
+
+        .hero {
+            height: 80vh;
+            background-image:linear-gradient(rgba(0, 4, 40, 0.7), rgba(0, 4, 40, 0.7)), url('https://i.imgur.com/SNpVQIK.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            clip-path: ellipse(150% 100% at 50% 0%);
+            padding: 0 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            opacity: 0.9;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            margin: 0 auto;
+            width: 90%;
+            max-width: 1200px;
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--primary-dark); }
+        .nav-logo img { height: 40px; }
+
+        nav ul { display: flex; gap: 1.5rem; list-style: none; }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover { color: var(--primary); }
+
+        /* --- MOBILE MENU TOGGLE --- */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--primary-dark);
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* --- SECTIONS --- */
+        .section { padding: 8rem 1rem; max-width: 1400px; margin: 0 auto; opacity: 0; transform: translateY(30px); transition: 0.8s ease; }
+        .section.visible { opacity: 1; transform: translateY(0); }
+        
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.5rem; color: var(--primary-dark); position: relative; display: inline-block; }
+        .section-header h2::after { content: ''; height: 4px; width: 60%; background: var(--accent); position: absolute; bottom: -10px; left: 20%; border-radius: 2px; }
+
+        .top-leadership-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .top-leadership-row .modern-card {
+            flex: 0 1 calc(25% - 1.5rem);
+            min-width: 200px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+        }
+
+        .modern-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .modern-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-shadow);
+            border-color: var(--accent);
+        }
+
+        .profile-img-wrapper {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+        }
+
+        .profile-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .modern-card h3 { color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .modern-card .role { color: var(--success); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+        .modern-card p { font-size: 0.8rem; line-height: 1.4; color: var(--text-muted); }
+
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .teacher-nav-bar {
+            background: var(--primary-dark);
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-around;
+            padding: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .teacher-nav-btn {
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .teacher-nav-btn.active {
+            background: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .content-box {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--card-shadow);
+            min-height: 400px;
+        }
+
+        .scrollable-list {
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .teacher-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+
+        .teacher-row:hover { background: #f1f5f9; transform: translateX(5px); }
+        .teacher-row i { color: var(--primary); font-size: 1.1rem; }
+
+        .gallery-container {
+            background: white;
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .gallery-scroll-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            height: 550px; 
+            overflow-y: auto;
+            padding: 15px;
+            background: #fdfdfd;
+            border-radius: 15px;
+        }
+
+        .gallery-scroll-box::-webkit-scrollbar { width: 6px; }
+        .gallery-scroll-box::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        .gallery-item { 
+            position: relative; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            cursor: pointer; 
+            height: 200px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .event-timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .modern-event-card {
+            display: grid;
+            grid-template-columns: 180px 1fr 200px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            transition: 0.3s ease;
+        }
+
+        .modern-event-card:hover {
+            transform: scale(1.02);
+            border-color: var(--accent);
+            box-shadow: var(--card-shadow);
+        }
+
+        .event-date-box {
+            background: var(--primary-dark);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .event-date-box .day { font-size: 2.5rem; font-weight: 800; line-height: 1; }
+        .event-date-box .month { font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); }
+
+        .event-details { padding: 2rem; }
+        .event-details h3 { font-size: 1.5rem; color: var(--primary-dark); margin-bottom: 0.5rem; }
+        .event-details p { color: var(--text-muted); font-size: 0.95rem; }
+        .event-tag { display: inline-block; padding: 4px 12px; background: #e0f2fe; color: var(--primary); border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-top: 1rem; }
+
+        .event-image {
+            background-size: cover;
+            background-position: center;
+            min-height: 150px;
+        }
+
+        .lightbox-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 4, 40, 0.95);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-overlay img { max-width: 90%; max-height: 85%; border-radius: 10px; }
+        .close-lightbox { position: absolute; top: 30px; right: 40px; color: white; font-size: 3rem; cursor: pointer; }
+
+        .contact-container { 
+            background: white; 
+            border-radius: 30px; 
+            overflow: hidden; 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            box-shadow: var(--card-shadow); 
+            margin-bottom: 2rem;
+        }
+        .contact-info { background: var(--primary-dark); color: white; padding: 3rem; }
+        .contact-form { padding: 3rem; }
+        
+        input, textarea { width: 100%; padding: 1rem; margin-bottom: 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; font-family: inherit; }
+        .btn-glow { background: linear-gradient(45deg, var(--primary), var(--accent)); color: white; border: none; padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; cursor: pointer; width: 100%; }
+
+        .map-section {
+            width: 100%;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            height: 300px; 
+        }
+
+        footer { background: var(--primary-dark); color: white; padding: 4rem 1rem; text-align: center; margin-top: 5rem; }
+        .social-icons { display: flex; justify-content: center; gap: 1.5rem; margin: 2rem 0; }
+        .social-icons a { color: white; font-size: 1.8rem; transition: 0.3s; }
+        .social-icons a:hover { color: var(--accent); transform: scale(1.2); }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- MOBILE NAVIGATION STYLES --- */
+        @media (max-width: 1024px) {
+            .grid-layout { grid-template-columns: repeat(3, 1fr); }
+            .split-grid { grid-template-columns: 1fr; }
+            .modern-event-card { grid-template-columns: 120px 1fr; }
+            .event-image { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; } /* Show Hamburger */
+            
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+                transition: 0.4s ease;
+                border-radius: 0;
+                gap: 2rem;
+            }
+
+            nav ul.active { right: 0; }
+
+            .grid-layout { grid-template-columns: repeat(2, 1fr); }
+            .top-leadership-row .modern-card { flex: 0 1 100%; }
+            .contact-container { grid-template-columns: 1fr; }
+            .gallery-scroll-box { height: 400px; }
+            
+            /* Hamburger animation */
+            .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -7px); }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Welcome to the Future of Leadership</p>
+            <h1>Sri Khemananda Daham Pasala</h1>
+            <h1>Prefect Guild</h1>
+            <p>2026 • DISCIPLINE • SERVICE</p>
+        </div>
+    </section>
+
+    <nav>
+        <div class="nav-logo">
+            <img src="https://imgur.com/Br4kJ1d.png" alt="Logo">
+            <span>PREFECT GUILD</span>
+        </div>
+        
+        <ul id="nav-menu">
+            <li><a href="#about" onclick="toggleMenu()">About</a></li>
+            <li><a href="#leadership" onclick="toggleMenu()">Leadership</a></li>
+            <li><a href="#teachers" onclick="toggleMenu()">Members</a></li>
+            <li><a href="#gallery" onclick="toggleMenu()">Gallery</a></li>
+            <li><a href="#events" onclick="toggleMenu()">Events</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">Comments</a></li>
+        </ul>
+
+        <div class="menu-toggle" id="mobile-menu" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <main>
+        <section id="about" class="section">
+            <div class="section-header">
+                <h2>Our Vision</h2>
+            </div>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.2rem; color: var(--text-muted);">
+                    The Daham Pasala Prefect Guild is a student leadership body committed to upholding discipline, Buddhist values, and moral conduct within the Daham Pasala. The guild supports the smooth organization of religious activities, maintains order, and promotes unity among students. Prefects serve as role models, guiding others through respectful behavior, responsibility, and service. Through teamwork and dedication, the guild helps create a peaceful learning environment and nurtures future leaders grounded in compassion, discipline, and wisdom.
+                </p>
+            </div>
+        </section>
+
+         <section id="leadership" class="section">
+            <div class="section-header">
+                <h2>The Leadership</h2>
+            </div>
+
+            <div class="top-leadership-row">
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">TEACHER-IN-CHARGE</span>
+                    <h3>Thero.Dhammarakkitha</h3>
+                    <p>Guidance and Spiritual leadership for the entire guild.</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">TEACHER-IN-CHARGE</span>
+                    <h3>Mr. Thakshila</h3>
+                    <p>Guidance and Spiritual leadership for the entire guild.</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">TEACHER-IN-CHARGE</span>
+                    <h3>Mrs. Chandrasiri</h3>
+                    <p>Guidance and Spiritual leadership for the entire guild.</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">TEACHER-IN-CHARGE</span>
+                    <h3>Mr. Theshala </h3>
+                    <p>Guidance and Spiritual leadership for the entire guild.</p>
+                </div>
+            </div>
+
+            <div class="grid-layout">
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">Head Prefect</span>
+                    <h3>Enuka Bimsara</h3>
+                    <p>“Leading by example is the only way to lead.”</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">Head Prefect</span>
+                    <h3>Janani Swairee</h3>
+                    <p>Providing spiritual guidance to the guild.</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">Deputy Head</span>
+                    <h3>Denuwan Sasmitha</h3>
+                    <p>Mentoring the board for 15+ years.</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">Deputy Head</span>
+                    <h3>Senuri Kaumadi</h3>
+                    <p>Focus on student discipline and welfare.</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">Deputy Head</span>
+                    <h3>Kavishka Madushanka</h3>
+                    <p>Ensuring operational excellence.</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">Deputy Head</span>
+                    <h3>Thilini Nayana</h3>
+                    <p>Coordinating academic events.</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">Board Prefect</span>
+                    <h3>Sadil Dulmira</h3>
+                    <p>Strategic planning and logistics.</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">Board Prefect</span>
+                    <h3>Gishani Chamathsara</h3>
+                    <p>Creative lead and event management.</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">Board Prefect</span>
+                    <h3>Sades Sasrutha</h3>
+                    <p>Communication and outreach.</p>
+                </div>
+                <div class="modern-card">
+                    <div class="profile-img-wrapper"><img src="https://imgur.com/GWibKh2.png" alt="Profile"></div>
+                    <span class="role">Board Prefect</span>
+                    <h3>Himesh Sasanga</h3>
+                    <p>Technical support and records.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="teachers" class="section">
+            <div class="section-header">
+                <h2>Guild & Faculty Roster</h2>
+            </div>
+            
+            <div class="split-grid">
+                <div class="teacher-container">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary);"><i class="fas fa-chalkboard-teacher"></i> Teachers in Charge 2026</h3>
+                    <div class="teacher-nav-bar">
+                        <div class="teacher-nav-btn active" onclick="showTeacherSection('primary', this)">Primary</div>
+                        <div class="teacher-nav-btn" onclick="showTeacherSection('junior', this)">Junior</div>
+                        <div class="teacher-nav-btn" onclick="showTeacherSection('senior', this)">Senior</div>
+                    </div>
+                    <div class="content-box">
+                        <div id="teacher-list" class="scrollable-list"></div>
+                    </div>
+                </div>
+
+                <div class="prefect-container">
+                    <h3 style="margin-bottom: 1rem; color: var(--success);"><i class="fas fa-users"></i> Prefects 2026</h3>
+                    <div class="content-box" style="padding-top: 1rem;">
+                        <div class="scrollable-list">
+                            <div style="font-weight: 800; color: var(--primary-dark); margin: 10px 0; border-bottom: 2px solid var(--success); display: inline-block;">SENIORS</div>
+                            
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Pabasara Amarathunga</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Kaveesha Dananjali</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Piyumi Bagya</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Biyon Jeewajith</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Osanda Thineth</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Okindu Nehansith</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Sandil Bonuka</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Kavinu Hasmina</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Sanumitha Sasvidu</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Tharushi Navodya</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Omanthi Seneja</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Hansi Binusha</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Pramudi Rukshala</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Lakshi Nuwandara</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--success);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Manudya Janandi</div></div>
+                            </div>
+
+                            <div style="font-weight: 800; color: var(--primary-dark); margin: 20px 0 10px 0; border-bottom: 2px solid var(--accent); display: inline-block;">JUNIORS</div>
+
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Radeen Ranvin</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Vinuja Rageeth</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Manuga Aknath</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Mokasha Kumarage</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Yasandi Methulima</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Parami Perera</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Dewmini Chathurangi</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Onadi Rohansa</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Pahani Sadanima</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Sithumini Navodya</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Shwetha Minduli</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Chenitha Dinajith</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Dhanuja Pahasara</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Dulwan Bhasilu</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Akash Nethsara</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Kaveen Neththaru</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Osandi Hasanya</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Lewmini Niwansa</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Tilushika Mahindi</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Bimansa Kalusooriya</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Sethumi Bimansa</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                               <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Sashini Amasha</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                               <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Kumali Sithumsa</div></div>
+                            </div>
+                            <div class="teacher-row" style="border-left-color: var(--accent);">
+                                <i class="fas fa-user-graduate"></i>
+                                <div><div style="font-weight: 800;">Gayumi Gayansa</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section">
+            <div class="section-header"><h2>Memories in Motion</h2></div>
+            <div class="gallery-container">
+                <p style="font-size: 0.8rem; text-align: center; color: var(--text-muted); margin-bottom: 1rem;">
+                    Tip: <a href="https://drive.google.com/drive/folders/1CkQa82SjdOl4vqG-svVb3fUiGGkNM8kd?usp=sharing">Go To The Gallery</a> 
+                </p>
+                <div class="gallery-scroll-box" id="main-gallery">
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/SNpVQIK.jpeg" alt="Gallery">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/LTOUSjL.jpeg" alt="Gallery">
+                    </div>
+                     <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/xMTWXcq.jpeg" alt="Gallery">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/i9MOrt5.jpeg" alt="Gallery">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/Z8BGKFT.jpeg" alt="Gallery">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/nCqFQKY.jpeg" alt="Gallery">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/CAeh2kk.jpeg" alt="Gallery">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/PR4XXV4.jpeg" alt="Gallery">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/WRFaSEo.jpeg" alt="Gallery">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/1rX7lh7.jpeg" alt="Gallery">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/EX7BFUU.jpeg" alt="Gallery">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://i.imgur.com/hUjHIuu.jpeg" alt="Gallery">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="events" class="section">
+            <div class="section-header"><h2>Calendar of Excellence</h2></div>
+            
+            <div class="event-timeline">
+                <div class="modern-event-card">
+                    <div class="event-date-box">
+                        <span class="day">09</span>
+                        <span class="month">NOV 2025</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Daham Pasala Awards</h3>
+                        <p>A grand ceremony celebrating the academic and spiritual achievements of our students throughout the year. Featuring guest speakers and cultural performances.</p>
+                        <span class="event-tag"><i class="fas fa-trophy"></i> Annual Ceremony</span>
+                    </div>
+                    <div class="event-image" style="background-image: url('https://i.imgur.com/CAeh2kk.jpeg');"></div>
+                </div>
+
+                <div class="modern-event-card">
+                    <div class="event-date-box">
+                        <span class="day">25</span>
+                        <span class="month">JAN 2026</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Notice Board Project</h3>
+                        <p>A notice board was donated to enhance communication and support the smooth organization of Daham Pasala activities.</p>
+                        <span class="event-tag"><i class="fas fa-star"></i> Leadership</span>
+                    </div>
+                    <div class="event-image" style="background-image: url('https://i.imgur.com/WRFaSEo.jpeg');"></div>
+                </div>
+
+                <div class="modern-event-card">
+                    <div class="event-date-box">
+                        <span class="day">05</span>
+                        <span class="month">MAR 2026</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Annual Bodhi Puja</h3>
+                        <p>The final spiritual gathering for the year 2025, bringing together parents, teachers, and students for a night of merit and reflection.</p>
+                        <span class="event-tag"><i class="fas fa-dharmachakra"></i> Religious</span>
+                    </div>
+                    <div class="event-image" style="background-image: url('https://i.imgur.com/Z8BGKFT.jpeg');"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+
+            <div class="section-header"><h2>Join the Conversation</h2></div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Leave a Comment</h2>
+                    <p>Give Your Comment To US, Sri Khemananda Daham Pasala, Diyagama</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">We value your thoughts and feedback on our guild activities. Share your message with us!</p>
+                </div>
+                
+                <div class="contact-form">
+                    <script type="text/javascript">var submitted=false;</script>
+                    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" 
+                            onload="if(submitted) {alert('Thank you! Your comment has been posted.'); window.location.reload();}">
+                    </iframe>
+                    
+                    <form 
+                        action="https://docs.google.com/forms/d/e/1FAIpQLSe6rTeUd5hfiAQLeyxytDCP7F7v2ffaFLGG-fhGswPEIzAzrw/viewform?usp=sharing&ouid=112711555309849603299" 
+                        method="POST" 
+                        target="hidden_iframe" 
+                        onsubmit="submitted=true;">
+
+                        <input type="text" name="entry.1768198405" placeholder="Your Name" required>
+
+                        <textarea name="entry.882092000" rows="4" placeholder="Write your comment here..." required></textarea>
+
+                        <button type="submit" class="btn-glow">Post Comment</button>
+                    </form>
+                    </div>
+            </div>
+
+            <div class="map-section">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2429.2614807034433!2d79.99998023679363!3d6.802722728028048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae24e0e67ebfd3f%3A0xe98fecfe2100521!2zU2FsYSBXYW5vZHlhcmFtYXlhIERpeWFnYW1hICjgt4Pgt4_gtr3gt4DgtrHgt5zgtq_gt4rigI3gtrrgt4_gtrvgt4_gtrjgtrop!5e0!3m2!1sen!2slk!4v1767933065782!5m2!1sen!2slk" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <div class="lightbox-overlay" id="lightbox">
+        <span class="close-lightbox" onclick="closeLightbox()">×</span>
+        <img src="" id="lightboxImg">
+    </div>
+
+    <footer>
+        <div class="nav-logo" style="justify-content: center; color: white; margin-bottom: 1rem;">
+            <img src="https://imgur.com/Br4kJ1d.png" alt="Logo">
+            <span>PREFECT GUILD</span>
+        </div>
+        <p>Copyright © 2025 • Designed with Excellence</p>
+        <p style="font-size: 0.8rem; opacity: 0.6;">Modified By Denuwan Sasmitha</p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/profile.php?id=100095034386037&mibextid=ZbWKwL" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://youtube.com/@srikhemanandadahampasala?si=_LdEZs1ZmYjQ5bn4" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://whatsapp.com/channel/0029VbBuNIn9hXExvuhbqm3J" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <script>
+
+        /* --- NEW MENU TOGGLE FUNCTION --- */
+        function toggleMenu() {
+            const nav = document.getElementById('nav-menu');
+            const toggle = document.getElementById('mobile-menu');
+            
+            // Only toggle if we are in mobile view
+            if(window.innerWidth <= 768) {
+                nav.classList.toggle('active');
+                toggle.classList.toggle('active');
+            }
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(section => observer.observe(section));
+
+        const teacherData = {
+            primary: [
+                { grade: "Grade 1", teacher: "Mrs. Kumari" },
+                { grade: "Grade 2", teacher: "Mrs. Nilanthi" },
+                { grade: "Grade 3", teacher: "Ms. Sanduni" },
+                { grade: "Grade 4", teacher: "Mrs. Perera" },
+                { grade: "Grade 5", teacher: "Mrs. Jayasinghe" }
+            ],
+            junior: [
+                { grade: "Grade 6", teacher: "Mr. Wickramasinghe" },
+                { grade: "Grade 7", teacher: "Mrs. Silva" },
+                { grade: "Grade 8", teacher: "Ms. Fernando" },
+                { grade: "Grade 9", teacher: "Mr. Bandara" }
+            ],
+            senior: [
+                { grade: "Grade 10", teacher: "Mrs. Thakshila" },
+                { grade: "Grade 11", teacher: "Mr. Rathnayake" },
+                { grade: "Dharmacharya", teacher: "Ven. Dammarakkitha" }
+            ]
+        };
+
+        function showTeacherSection(sectionKey, btnElement) {
+            const listGrid = document.getElementById('teacher-list');
+            document.querySelectorAll('.teacher-nav-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            listGrid.innerHTML = "";
+            teacherData[sectionKey].forEach(item => {
+                listGrid.innerHTML += `
+                    <div class="teacher-row">
+                        <i class="fas fa-user-tie"></i>
+                        <div>
+                            <div style="font-weight: 800; color: var(--primary-dark);">${item.grade}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">${item.teacher}</div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        window.onload = () => showTeacherSection('primary', document.querySelector('.teacher-nav-btn'));
+
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        function addGoogleDrivePhoto(driveId) {
+            const gallery = document.getElementById('main-gallery');
+            const directLink = `https://lh3.googleusercontent.com/d/${driveId}`;
+            const div = document.createElement('div');
+            div.className = 'gallery-item';
+            div.onclick = function() { openLightbox(directLink); };
+            div.innerHTML = `<img src="${directLink}" alt="New Photo">`;
+            gallery.appendChild(div);
+        }
+    </script>
+</body>
+</html>
